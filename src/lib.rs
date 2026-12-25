@@ -9,4 +9,7 @@
 
 pub mod crypto;
 pub mod encoding;
+pub mod error;
 pub mod token;
+
+pub use error::VajraError;
