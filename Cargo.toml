@@ -2,5 +2,12 @@
 name = "vajra"
 version = "0.1.0"
 edition = "2024"
+description = "A cross-platform URL encryption and authentication library written in Rust"
+license = "MIT"
+repository = "https://github.com/Oxideon/vajra"
+
+[lib]
+name = "vajra"
+crate-type = ["rlib", "cdylib"]
 
 [dependencies]
