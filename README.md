@@ -2,7 +2,7 @@
 
 ### URL Encryption & Authentication System
 
-VAJRA is a language-independent URL encryption and authentication system designed to transform ordinary URLs into long, irregular-looking strings.
+VAJRA is a URL encryption and authentication system designed to transform ordinary URLs into long, irregular-looking strings.
 
 Its primary objective is to conceal the original destination and ensure that only someone possessing the correct secret key can successfully authenticate and recover the encrypted URL.
 
@@ -26,7 +26,7 @@ https://example.com/private/page
 VJ-7qK#9mTx@4Lp!2Nz$8Wc...
 ```
 
-*The output above is illustrative and does not represent an actual generated token.*
+_The output above is illustrative and does not represent an actual generated token._
 
 The original URL can only be recovered by providing the correct secret key and successfully passing cryptographic authentication.
 
@@ -63,15 +63,15 @@ The process combines encryption, authentication, and custom formatting to produc
 
 VAJRA 1.0 is designed around the following cryptographic components:
 
-| Component | Specification |
-|---|---|
-| Encryption | AES-256-GCM |
-| Key Derivation | Scrypt |
-| Salt | 16 random bytes |
-| Nonce | 12 random bytes |
-| Authentication Tag | 16 bytes |
-| Binary Encoding | Base85 |
-| Format Version | VJ1 |
+| Component          | Specification   |
+| ------------------ | --------------- |
+| Encryption         | AES-256-GCM     |
+| Key Derivation     | Scrypt          |
+| Salt               | 16 random bytes |
+| Nonce              | 12 random bytes |
+| Authentication Tag | 16 bytes        |
+| Binary Encoding    | Base85          |
+| Format Version     | VJ1             |
 
 Every encryption operation generates a fresh random salt and nonce.
 
@@ -108,13 +108,13 @@ Verifies whether the encrypted data can be successfully authenticated and decryp
 
 **Expected outcomes:**
 
-| Condition | Result |
-|---|---|
-| Correct format + correct key | VALID |
+| Condition                      | Result  |
+| ------------------------------ | ------- |
+| Correct format + correct key   | VALID   |
 | Correct format + incorrect key | INVALID |
-| Random or malformed input | INVALID |
-| Modified ciphertext | INVALID |
-| Modified authentication tag | INVALID |
+| Random or malformed input      | INVALID |
+| Modified ciphertext            | INVALID |
+| Modified authentication tag    | INVALID |
 
 A structurally correct token is not necessarily authentic. Only successful cryptographic authentication establishes its validity.
 
