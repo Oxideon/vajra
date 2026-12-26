@@ -2,7 +2,7 @@ use crate::encoding;
 use crate::error::VajraError;
 
 /// Current VAJRA token version
-pub(super) const TOKEN_VERSION: u8 = 1;
+pub(crate) const TOKEN_VERSION: u8 = 1;
 
 /// VAJRA token prefix
 pub(super) const TOKEN_PREFIX: &str = "VJ1";
