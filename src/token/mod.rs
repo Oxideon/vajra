@@ -3,5 +3,5 @@
 //! Responsible for token structure, serialization,
 //! deserialization, and version management.
 
-pub mod format;
+pub(crate) mod format;
 pub mod validation;

@@ -8,7 +8,7 @@ pub(super) const TOKEN_PREFIX: &str = "VJ1";
 pub(super) const SALT_LENGTH: usize = 16;
 
 /// Nonce length in byte for AES-256-GCM.
-pub(super) const NONCE_LENGTH: usize = 12;
+pub(crate) const NONCE_LENGTH: usize = 12;
 
 /// Authentication tag length in bytes
 pub(super) const TAG_LENGTH: usize = 16;
