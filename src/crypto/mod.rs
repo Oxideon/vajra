@@ -3,4 +3,5 @@
 //! Responsible for key derivation,
 //! authenticated encryption, and decryption.
 
+mod encrypt;
 mod kdf;
