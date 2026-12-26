@@ -180,7 +180,7 @@ If VAJRA is hosted on GitHub, add:
 
 ```toml
 [dependencies]
-vajra = { git = "https://github.com/YOUR_USERNAME/vajra" }
+vajra = { git = "https://github.com/Oxideon/vajra" }
 ```
 
 Replace the repository URL with the actual VAJRA repository.

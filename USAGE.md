@@ -1,0 +1,263 @@
+# VAJRA — Rust Usage Guide
+
+VAJRA is a URL encryption and authentication library written in Rust.
+
+It allows applications to encrypt URLs using a password and generate portable VAJRA tokens. These tokens can later be decrypted using the same password.
+
+## 1. Installation
+
+VAJRA can be included in another Rust project as a Cargo dependency.
+
+### Option A: Local dependency
+
+If you have VAJRA cloned on your machine, add it to your project's `Cargo.toml`:
+
+```toml
+[dependencies]
+vajra = { path = "../vajra" }
+```
+
+Replace `../vajra` with the actual path to your VAJRA project.
+
+### Option B: Git dependency
+
+If VAJRA is hosted on GitHub, add:
+
+```toml
+[dependencies]
+vajra = { git = "https://github.com/Oxideon/vajra" }
+```
+
+Replace the repository URL with the actual VAJRA repository.
+
+_Note: A crates.io installation will become available once VAJRA is published._
+
+## 2. Basic Usage
+
+VAJRA currently exposes two primary functions:
+
+- `encrypt_url()` — Encrypts a URL and generates a VAJRA token.
+- `decrypt_url()` — Decrypts a VAJRA token and recovers the original URL.
+
+Import them into your Rust application:
+
+```rust
+use vajra::{encrypt_url, decrypt_url};
+```
+
+## 3. Encrypting a URL
+
+Use `encrypt_url()` to encrypt a URL with a password.
+
+```rust
+use vajra::encrypt_url;
+
+fn main() {
+    let url = "https://example.com/private";
+    let password = "my-secret-password";
+
+    let token = encrypt_url(url, password)
+        .expect("URL encryption failed");
+
+    println!("VAJRA Token: {}", token);
+}
+```
+
+The function returns:
+
+```rust
+Result<String, VajraError>
+```
+
+A successful operation produces a token similar to:
+
+```text
+VJ1.<BASE64_ENCODED_PAYLOAD>
+```
+
+The actual token will be different every time, even when the same URL and password are used.
+
+This is because VAJRA generates fresh random salt and nonce values for every encryption operation.
+
+## 4. Decrypting a URL
+
+Use `decrypt_url()` to recover the original URL.
+
+```rust
+use vajra::decrypt_url;
+
+fn main() {
+    let token = "VJ1.<BASE64_ENCODED_PAYLOAD>";
+    let password = "my-secret-password";
+
+    let url = decrypt_url(token, password)
+        .expect("URL decryption failed");
+
+    println!("Original URL: {}", url);
+}
+```
+
+The function returns:
+
+```rust
+Result<String, VajraError>
+```
+
+The supplied password must be the same password used during encryption.
+
+If the password is incorrect or the token has been modified, authentication fails.
+
+## 5. Complete Encryption and Decryption Example
+
+The following example demonstrates a complete encryption and decryption workflow.
+
+```rust
+use vajra::{encrypt_url, decrypt_url};
+
+fn main() {
+    let original_url = "https://example.com/private";
+    let password = "my-secret-password";
+
+    // Encrypt the URL.
+    let token = match encrypt_url(original_url, password) {
+        Ok(token) => token,
+        Err(error) => {
+            eprintln!("Encryption failed: {}", error);
+            return;
+        }
+    };
+
+    println!("Generated token: {}", token);
+
+    // Decrypt the token.
+    let decrypted_url = match decrypt_url(&token, password) {
+        Ok(url) => url,
+        Err(error) => {
+            eprintln!("Decryption failed: {}", error);
+            return;
+        }
+    };
+
+    println!("Recovered URL: {}", decrypted_url);
+
+    assert_eq!(original_url, decrypted_url);
+}
+```
+
+## 6. Error Handling
+
+VAJRA exposes a custom error type named `VajraError`.
+
+Import it using:
+
+```rust
+use vajra::VajraError;
+```
+
+The current error variants are:
+
+| Error                        | Description                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------------- |
+| `InvalidToken`               | The supplied token has an invalid structure.                                        |
+| `UnsupportedVersion`         | The token uses an unsupported format version.                                       |
+| `AuthenticationFailed`       | Authentication failed, possibly because of an incorrect password or modified token. |
+| `InvalidUrl`                 | The supplied URL is invalid or unsupported.                                         |
+| `EncodingError(String)`      | An encoding or decoding operation failed.                                           |
+| `CryptographicError(String)` | A cryptographic operation failed.                                                   |
+
+You can handle individual errors using pattern matching:
+
+```rust
+use vajra::{decrypt_url, VajraError};
+
+fn main() {
+    let token = "VJ1.<BASE64_ENCODED_PAYLOAD>";
+    let password = "my-secret-password";
+
+    match decrypt_url(token, password) {
+        Ok(url) => {
+            println!("Decrypted URL: {}", url);
+        }
+
+        Err(VajraError::AuthenticationFailed) => {
+            println!("Incorrect password or authentication failure.");
+        }
+
+        Err(VajraError::InvalidToken) => {
+            println!("The supplied token is invalid.");
+        }
+
+        Err(VajraError::UnsupportedVersion) => {
+            println!("Unsupported VAJRA token version.");
+        }
+
+        Err(error) => {
+            println!("An error occurred: {}", error);
+        }
+    }
+}
+```
+
+## 7. URL Requirements
+
+VAJRA currently accepts absolute URLs using:
+
+- HTTP
+- HTTPS
+
+Examples:
+
+```text
+https://example.com
+http://example.com
+https://example.com/private/resource?id=123
+https://subdomain.example.com/path
+```
+
+Unsupported examples:
+
+```text
+ftp://example.com
+not-a-url
+example.com
+```
+
+URL validation happens before encryption and after decryption.
+
+## 8. Security Considerations
+
+A few important things to understand when integrating VAJRA:
+
+**Password management**
+
+- Use strong, unpredictable passwords.
+- Never hardcode production passwords in source code.
+- Avoid logging passwords or other sensitive key material.
+- Store passwords securely if your application needs to retain them.
+
+**Token management**
+
+- Treat generated tokens as sensitive data.
+- Avoid exposing tokens in application logs or analytics.
+- Anyone possessing the correct password and token can recover the original URL.
+
+**Authentication**
+
+VAJRA uses authenticated encryption with AES-256-GCM. Modifications to authenticated ciphertext or metadata are detected during decryption.
+
+However, VAJRA does not provide user identity verification, authorization, or access control by itself.
+
+## 9. Current API Reference
+
+| Function                       | Description             | Return type                  |
+| ------------------------------ | ----------------------- | ---------------------------- |
+| `encrypt_url(url, password)`   | Encrypts a URL.         | `Result<String, VajraError>` |
+| `decrypt_url(token, password)` | Decrypts a VAJRA token. | `Result<String, VajraError>` |
+
+Both functions are currently synchronous.
+
+---
+
+**VAJRA**
+
+A cross-platform URL encryption and authentication library written in Rust.
