@@ -11,5 +11,7 @@ pub mod crypto;
 pub mod encoding;
 pub mod error;
 pub mod token;
+pub mod validate_url;
 
+pub use crypto::{decrypt_url, encrypt_url};
 pub use error::VajraError;

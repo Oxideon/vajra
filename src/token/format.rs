@@ -5,7 +5,7 @@ use crate::error::VajraError;
 pub(crate) const TOKEN_VERSION: u8 = 1;
 
 /// VAJRA token prefix
-pub(super) const TOKEN_PREFIX: &str = "VJ1";
+pub(crate) const TOKEN_PREFIX: &str = "VJ1";
 
 /// Salt length in byte
 pub(crate) const SALT_LENGTH: usize = 16;
@@ -14,10 +14,10 @@ pub(crate) const SALT_LENGTH: usize = 16;
 pub(crate) const NONCE_LENGTH: usize = 12;
 
 /// Authentication tag length in bytes
-pub(super) const TAG_LENGTH: usize = 16;
+pub(crate) const TAG_LENGTH: usize = 16;
 
 /// Represents the binary content of a VAJRA token.
-pub(super) struct TokenPayload {
+pub(crate) struct TokenPayload {
     pub version: u8,
     pub salt: [u8; SALT_LENGTH],
     pub nonce: [u8; NONCE_LENGTH],
@@ -73,13 +73,13 @@ pub(super) fn deserialize_payload(data: &[u8]) -> Result<TokenPayload, VajraErro
 }
 
 /// Encodes a token payload into URL-safe Base64.
-pub(super) fn encode_payload(payload: &TokenPayload) -> String {
+pub(crate) fn encode_payload(payload: &TokenPayload) -> String {
     let serialized = serialize_payload(payload);
     encoding::encode(&serialized)
 }
 
 /// Decodes URL-safe Base64 into a token payload.
-pub(super) fn decode_payload(encoded: &str) -> Result<TokenPayload, VajraError> {
+pub(crate) fn decode_payload(encoded: &str) -> Result<TokenPayload, VajraError> {
     let decoded = encoding::decode(encoded)?;
     deserialize_payload(&decoded)
 }

@@ -4,4 +4,4 @@
 //! deserialization, and version management.
 
 pub(crate) mod format;
-pub mod validation;
+pub(crate) mod validation;

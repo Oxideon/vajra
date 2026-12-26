@@ -1,6 +1,6 @@
 use crate::error::VajraError;
-
 use crate::token::format::SALT_LENGTH;
+use zeroize::Zeroizing;
 
 use super::{
     kdf::{KEY_LENGTH, derive_key},
@@ -10,7 +10,7 @@ use super::{
 /// Generates a random salt and derives an encryption key.
 pub(super) fn generate_key(
     password: &[u8],
-) -> Result<([u8; SALT_LENGTH], [u8; KEY_LENGTH]), VajraError> {
+) -> Result<([u8; SALT_LENGTH], Zeroizing<[u8; KEY_LENGTH]>), VajraError> {
     let salt = generate_salt()?;
     let key = derive_key(password, &salt)?;
 
