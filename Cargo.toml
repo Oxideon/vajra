@@ -11,3 +11,4 @@ name = "vajra"
 crate-type = ["rlib", "cdylib"]
 
 [dependencies]
+base64 = "0.22"
