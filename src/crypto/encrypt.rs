@@ -24,7 +24,9 @@ pub(super) fn encrypt(
 
     let mut nonce_bytes = [0u8; NONCE_LENGTH];
 
-    OsRng.fill_bytes(&mut nonce_bytes);
+    OsRng.try_fill_bytes(&mut nonce_bytes).map_err(|_| {
+        VajraError::CryptographicError("Random nonce generation failed".to_string())
+    })?;
 
     let nonce = Nonce::from_slice(&nonce_bytes);
 
