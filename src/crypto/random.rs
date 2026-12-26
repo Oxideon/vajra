@@ -14,3 +14,30 @@ pub(super) fn generate_salt() -> Result<[u8; SALT_LENGTH], VajraError> {
 
     Ok(salt)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn generated_salt_has_correct_length() {
+        let salt = generate_salt().unwrap();
+
+        assert_eq!(salt.len(), 16);
+    }
+
+    #[test]
+    fn generated_salts_are_different() {
+        let salt1 = generate_salt().unwrap();
+        let salt2 = generate_salt().unwrap();
+
+        assert_ne!(salt1, salt2);
+    }
+
+    #[test]
+    fn generated_salt_is_not_all_zeros() {
+        let salt = generate_salt().unwrap();
+
+        assert_ne!(salt, [0u8; 16]);
+    }
+}
