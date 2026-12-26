@@ -3,9 +3,11 @@
 //! Responsible for key derivation,
 //! authenticated encryption, and decryption.
 
+mod aad;
 mod decrypt;
 mod encrypt;
 mod kdf;
+mod key;
 mod random;
 
 #[cfg(test)]
