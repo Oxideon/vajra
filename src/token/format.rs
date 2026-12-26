@@ -83,3 +83,64 @@ pub(super) fn decode_payload(encoded: &str) -> Result<TokenPayload, VajraError> 
     let decoded = encoding::decode(encoded)?;
     deserialize_payload(&decoded)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn payload_serialization_round_trip() {
+        let payload = TokenPayload {
+            version: TOKEN_VERSION,
+            salt: [1u8; SALT_LENGTH],
+            nonce: [2u8; NONCE_LENGTH],
+            ciphertext: vec![3u8; 32],
+        };
+
+        let serialized = serialize_payload(&payload);
+        let decoded = deserialize_payload(&serialized).unwrap();
+
+        assert_eq!(decoded.version, payload.version);
+        assert_eq!(decoded.salt, payload.salt);
+        assert_eq!(decoded.nonce, payload.nonce);
+        assert_eq!(decoded.ciphertext, payload.ciphertext);
+    }
+
+    #[test]
+    fn encoded_payload_round_trip() {
+        let payload = TokenPayload {
+            version: TOKEN_VERSION,
+            salt: [1u8; SALT_LENGTH],
+            nonce: [2u8; NONCE_LENGTH],
+            ciphertext: vec![3u8; 32],
+        };
+
+        let encoded = encode_payload(&payload);
+        let decoded = decode_payload(&encoded).unwrap();
+
+        assert_eq!(decoded.version, payload.version);
+        assert_eq!(decoded.salt, payload.salt);
+        assert_eq!(decoded.nonce, payload.nonce);
+        assert_eq!(decoded.ciphertext, payload.ciphertext);
+    }
+
+    #[test]
+    fn rejects_payload_with_invalid_version() {
+        let mut serialized = vec![0u8; 1 + SALT_LENGTH + NONCE_LENGTH + TAG_LENGTH];
+
+        serialized[0] = 99;
+
+        let result = deserialize_payload(&serialized);
+
+        assert!(matches!(result, Err(VajraError::UnsupportedToken)));
+    }
+
+    #[test]
+    fn rejects_payload_that_is_too_short() {
+        let serialized = vec![0u8; 10];
+
+        let result = deserialize_payload(&serialized);
+
+        assert!(matches!(result, Err(VajraError::InvalidToken)));
+    }
+}
