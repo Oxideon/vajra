@@ -8,7 +8,7 @@ pub(super) const TOKEN_VERSION: u8 = 1;
 pub(super) const TOKEN_PREFIX: &str = "VJ1";
 
 /// Salt length in byte
-pub(super) const SALT_LENGTH: usize = 16;
+pub(crate) const SALT_LENGTH: usize = 16;
 
 /// Nonce length in byte for AES-256-GCM.
 pub(crate) const NONCE_LENGTH: usize = 12;

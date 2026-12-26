@@ -6,6 +6,7 @@
 mod decrypt;
 mod encrypt;
 mod kdf;
+mod random;
 
 #[cfg(test)]
 mod tests {
