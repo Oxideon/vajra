@@ -1,0 +1,19 @@
+{
+  "name": "vajra-wasm",
+  "type": "module",
+  "description": "WebAssembly bindings for VAJRA",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "vajra_wasm_bg.wasm",
+    "vajra_wasm.js",
+    "vajra_wasm_bg.js",
+    "vajra_wasm.d.ts"
+  ],
+  "main": "vajra_wasm.js",
+  "types": "vajra_wasm.d.ts",
+  "sideEffects": [
+    "./vajra_wasm.js",
+    "./snippets/*"
+  ]
+}
