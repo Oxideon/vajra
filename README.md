@@ -1,4 +1,4 @@
-# VAJRA
+# VAJRA `v1.0`
 
 ### URL Encryption & Authentication System
 

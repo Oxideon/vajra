@@ -1,0 +1,11 @@
+[package]
+name = "vajra-demo"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "vajra-demo"
+path = "main.rs"
+
+[dependencies]
+vajra = { git = "https://github.com/Oxideon/vajra" }
