@@ -8,6 +8,8 @@ Its primary objective is to conceal the original destination and ensure that onl
 
 VAJRA is not intended to make encrypted strings impossible to recognize as data. Instead, it aims to prevent the original destination from being exposed or the output from resembling an ordinary web address.
 
+**Note:** If by any chance you are reading this before creating a github repo, then please make sure to create a repo of SHA-1 object format and then use this package (crate). There might be compatibility issue with the SHA-256 object format.
+
 ---
 
 ## Overview
